@@ -61,29 +61,29 @@ const navItems: NavItem[] = [
           { title: "Machine Staffing", href: "/machine/management/staffing" },
         ],
       },
-      {
-        title: "Space Configuration",
-        children: [
-          { title: "Space Level List", href: "/space/level" },
-          { title: "Space List", href: "/space/list" },
-        ],
-      },
-      {
-        title: "Staff & Others",
-        children: [
-          { title: "Staff List", href: "/staff/list" },
-          { title: "Step Management", href: "/staff/step-management" },
-          { title: "Industry Filters", href: "/staff/industry-filters" },
-          { title: "Drawing Code List", href: "/staff/drawing-code" },
-        ],
-      },
+      // {
+      //   title: "Space Configuration",
+      //   children: [
+      //     { title: "Space Level List", href: "/space/level" },
+      //     { title: "Space List", href: "/space/list" },
+      //   ],
+      // },
+      // {
+      //   title: "Staff & Others",
+      //   children: [
+      //     { title: "Staff List", href: "/staff/list" },
+      //     { title: "Step Management", href: "/staff/step-management" },
+      //     { title: "Industry Filters", href: "/staff/industry-filters" },
+      //     { title: "Drawing Code List", href: "/staff/drawing-code" },
+      //   ],
+      // },
     ],
   },
   {
-    title: "Order",
+    title: "Order & Mold",
     icon: <ShoppingCart className="h-4 w-4" />,
     children: [
-      { title: "Order List", href: "/order" },
+      { title: "Mold List", href: "/planning/mold" },
       { title: "PO Management", href: "/planning/po-management" },
     ]
   },
@@ -91,24 +91,26 @@ const navItems: NavItem[] = [
     title: "Process",
     icon: <GitMerge className="h-4 w-4" />,
     children: [
-      { title: "Process Flow", href: "/process" },
+      { title: "Parts", href: "/process/parts" },
+      { title: "Contents", href: "/process/contents" },
       { title: "Template Builder", href: "/settings/template-builder" },
       { title: "Production Scheduling", href: "/planning/production-scheduling" },
+
     ]
   },
-  {
-    title: "Staff",
-    href: "/staff",
-    icon: <Users className="h-4 w-4" />,
-  },
-  {
-    title: "Tasks",
-    icon: <CheckSquare className="h-4 w-4" />,
-    children: [
-      { title: "Operator Kanban", href: "/operator/kanban" },
-      { title: "Error Logging", href: "/operator/error-logging" }
-    ]
-  },
+  // {
+  //   title: "Staff",
+  //   href: "/staff",
+  //   icon: <Users className="h-4 w-4" />,
+  // },
+  // {
+  //   title: "Tasks",
+  //   icon: <CheckSquare className="h-4 w-4" />,
+  //   children: [
+  //     { title: "Operator Kanban", href: "/operator/kanban" },
+  //     { title: "Error Logging", href: "/operator/error-logging" }
+  //   ]
+  // },
   {
     title: "Maintenance",
     icon: <Wrench className="h-4 w-4" />,
@@ -116,11 +118,11 @@ const navItems: NavItem[] = [
       { title: "Execution Log", href: "/maintenance/execution-log" }
     ]
   },
-  {
-    title: "My Reviews",
-    href: "/reviews",
-    icon: <Star className="h-4 w-4" />,
-  },
+  // {
+  //   title: "My Reviews",
+  //   href: "/reviews",
+  //   icon: <Star className="h-4 w-4" />,
+  // },
   {
     title: "RBAC Management",
     icon: <ShieldAlert className="h-4 w-4" />,
@@ -223,34 +225,34 @@ export function Sidebar() {
               </linearGradient>
             </defs>
             {/* Left Chevron */}
-            <path 
-              d="M 45 15 L 25 15 L 5 50 L 25 85 L 45 85 L 25 50 Z" 
-              fill="#4bc4eb" 
-              stroke="#4bc4eb" 
-              strokeWidth="6" 
-              strokeLinejoin="round" 
+            <path
+              d="M 45 15 L 25 15 L 5 50 L 25 85 L 45 85 L 25 50 Z"
+              fill="#4bc4eb"
+              stroke="#4bc4eb"
+              strokeWidth="6"
+              strokeLinejoin="round"
             />
             {/* Diamond Ring */}
-            <path 
-              fillRule="evenodd" 
-              clipRule="evenodd" 
-              d="M 55 15 L 95 15 L 115 50 L 95 85 L 55 85 L 35 50 Z M 75 15 L 55 50 L 75 85 L 95 50 Z" 
-              fill="url(#ringGradient)" 
-              stroke="url(#ringGradient)" 
-              strokeWidth="6" 
-              strokeLinejoin="round" 
+            <path
+              fillRule="evenodd"
+              clipRule="evenodd"
+              d="M 55 15 L 95 15 L 115 50 L 95 85 L 55 85 L 35 50 Z M 75 15 L 55 50 L 75 85 L 95 50 Z"
+              fill="url(#ringGradient)"
+              stroke="url(#ringGradient)"
+              strokeWidth="6"
+              strokeLinejoin="round"
             />
           </svg>
           <span className="text-[2.75rem] text-[#1e3a8a] tracking-wide ml-2 leading-none" style={{ fontFamily: 'Georgia, ui-serif, serif' }}>IIC</span>
         </div>
         <div className="text-[10px] font-bold text-[#1e3a8a] mt-1 tracking-tight">Industry Innovation Center 4.0</div>
       </div>
-      
+
       <div className="flex-1 overflow-y-auto py-4 flex flex-col gap-1 custom-scrollbar">
         {renderNavItems(navItems)}
       </div>
-      
-      <div className="p-4 mt-auto">
+
+      {/* <div className="p-4 mt-auto">
         <div className="flex items-center gap-2 px-3 py-2 bg-red-600 hover:bg-red-700 transition-colors cursor-pointer text-white rounded-full text-sm font-bold w-fit shadow-md">
           <div className="flex items-center justify-center w-6 h-6 bg-white/20 rounded-full border border-white/40">
             N
@@ -260,7 +262,7 @@ export function Sidebar() {
             <span className="text-xs font-normal">✕</span>
           </div>
         </div>
-      </div>
+      </div> */}
     </aside>
   );
 }

@@ -50,7 +50,7 @@ export default function MaintenanceExecutionPage() {
   const getCheckName = (id: string) => maintenanceChecks.find(c => c.id === id)?.name || id;
 
   return (
-    <div className="flex flex-col gap-6 max-w-7xl mx-auto min-h-[calc(100vh-8rem)]">
+    <div className="flex flex-col gap-6 max-w-8xl mx-auto min-h-[calc(100vh-8rem)]">
       <div className="flex flex-col gap-2 border-b pb-4">
         <h1 className="text-2xl font-bold text-[#1e3a8a] flex items-center gap-2">
           <Wrench className="h-6 w-6" />

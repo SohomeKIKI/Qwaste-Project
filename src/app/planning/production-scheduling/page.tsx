@@ -55,7 +55,7 @@ export default function ProductionSchedulingPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6 max-w-[1400px] mx-auto min-h-[calc(100vh-8rem)]">
+    <div className="flex flex-col gap-6 max-w-8xl mx-auto min-h-[calc(100vh-8rem)]">
       <div className="flex flex-col gap-2 border-b pb-4">
         <h1 className="text-2xl font-bold text-[#1e3a8a]">Production Scheduling</h1>
         <p className="text-gray-500 text-sm">Assign, track, and manage production schedules dynamically.</p>

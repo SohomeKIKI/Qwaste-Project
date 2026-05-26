@@ -15,13 +15,13 @@ export default function MasterDataPage() {
   const [activeTab, setActiveTab] = useState("department");
 
   // Get shared state from context
-  const { 
-    departments, setDepartments, 
-    users, setUsers, 
-    molds, setMolds, 
-    operations, setOperations, 
-    opContents, setOpContents, 
-    machineTypes, setMachineTypes, 
+  const {
+    departments, setDepartments,
+    users, setUsers,
+    molds, setMolds,
+    operations, setOperations,
+    opContents, setOpContents,
+    machineTypes, setMachineTypes,
     machines, setMachines,
     errorMasters, setErrorMasters,
     maintenanceChecks, setMaintenanceChecks
@@ -30,7 +30,7 @@ export default function MasterDataPage() {
   // Form States (for creating new items)
   type FormDataState = Record<string, string | string[]>;
   const [formData, setFormData] = useState<FormDataState>({});
-  
+
   // Dialog Open States
   const [openDialog, setOpenDialog] = useState<string | null>(null);
 
@@ -53,7 +53,7 @@ export default function MasterDataPage() {
   };
 
   const saveDepartment = () => {
-    setDepartments([...departments, { id: Date.now().toString(), name: formData.name as string, description: formData.description as string }]);
+    setDepartments([...departments, { id: Date.now().toString(), name: formData.name as string, description: formData.description as string, status: formData.status as string }]);
     closeDialog();
   };
 
@@ -63,32 +63,32 @@ export default function MasterDataPage() {
   };
 
   const saveMold = () => {
-    setMolds([...molds, { id: Date.now().toString(), name: formData.name as string, model: formData.model as string, description: formData.description as string }]);
+    setMolds([...molds, { id: Date.now().toString(), name: formData.name as string, model: formData.model as string, description: formData.description as string, status: formData.status as string }]);
     closeDialog();
   };
 
   const saveOperation = () => {
-    setOperations([...operations, { id: Date.now().toString(), name: formData.name as string, description: formData.description as string }]);
+    setOperations([...operations, { id: Date.now().toString(), name: formData.name as string, description: formData.description as string, status: formData.status as string }]);
     closeDialog();
   };
 
   const saveOpContent = () => {
-    setOpContents([...opContents, { id: Date.now().toString(), name: formData.name as string, targetDays: formData.targetDays as string, department: formData.department as string, description: formData.description as string }]);
+    setOpContents([...opContents, { id: Date.now().toString(), name: formData.name as string, targetDays: formData.targetDays as string, department: formData.department as string, description: formData.description as string, status: formData.status as string }]);
     closeDialog();
   };
 
   const saveMachineType = () => {
-    setMachineTypes([...machineTypes, { id: Date.now().toString(), name: formData.name as string, description: formData.description as string }]);
+    setMachineTypes([...machineTypes, { id: Date.now().toString(), name: formData.name as string, description: formData.description as string, status: formData.status as string }]);
     closeDialog();
   };
 
   const saveMachine = () => {
-    setMachines([...machines, { 
-      id: Date.now().toString(), name: formData.name as string, manufacturer: formData.manufacturer as string, 
-      manufacturingCode: formData.manufacturingCode as string, machineNumber: formData.machineNumber as string, 
-      serialNumber: formData.serialNumber as string, assetNumber: formData.assetNumber as string, 
-      factoryEntryDate: formData.factoryEntryDate as string, inspectionDate: formData.inspectionDate as string, 
-      startDateOfUse: formData.startDateOfUse as string, placeOfUse: formData.placeOfUse as string, machineType: formData.machineType as string 
+    setMachines([...machines, {
+      id: Date.now().toString(), name: formData.name as string, manufacturer: formData.manufacturer as string,
+      manufacturingCode: formData.manufacturingCode as string, managementCode: formData.managmentCode as string, machineNumber: formData.machineNumber as string,
+      serialNumber: formData.serialNumber as string, assetNumber: formData.assetNumber as string,
+      factoryEntryDate: formData.factoryEntryDate as string, inspectionDate: formData.inspectionDate as string,
+      startDateOfUse: formData.startDateOfUse as string, placeOfUse: formData.placeOfUse as string, machineType: formData.machineType as string, status: formData.status as string
     }]);
     closeDialog();
   };
@@ -104,7 +104,7 @@ export default function MasterDataPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6 max-w-7xl mx-auto min-h-[calc(100vh-8rem)]">
+    <div className="flex flex-col gap-6 max-w-8xl mx-auto min-h-[calc(100vh-8rem)]">
       <div className="flex flex-col gap-2 border-b pb-4">
         <h1 className="text-2xl font-bold text-[#1e3a8a]">Master Data Configuration</h1>
         <p className="text-gray-500 text-sm">Manage the foundational data, departments, roles, molds, operations, and machinery.</p>
@@ -124,13 +124,13 @@ export default function MasterDataPage() {
         </TabsList>
 
         <div className="mt-6 bg-white p-6 rounded-lg border shadow-sm">
-          
+
           {/* DEPARTMENT TAB */}
           <TabsContent value="department" className="m-0 focus-visible:outline-none">
             <div className="flex justify-between items-center mb-6 border-b pb-2">
               <h2 className="text-lg font-semibold text-gray-800">Department Master</h2>
               <Dialog open={openDialog === "dept"} onOpenChange={(open) => !open ? closeDialog() : setOpenDialog("dept")}>
-                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4"/> Add Department</Button></DialogTrigger>
+                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4" /> Add Department</Button></DialogTrigger>
                 <DialogContent>
                   <DialogHeader><DialogTitle>Add New Department</DialogTitle></DialogHeader>
                   <div className="space-y-4 py-4">
@@ -152,7 +152,7 @@ export default function MasterDataPage() {
             <div className="flex justify-between items-center mb-6 border-b pb-2">
               <h2 className="text-lg font-semibold text-gray-800">User & Permissions</h2>
               <Dialog open={openDialog === "user"} onOpenChange={(open) => !open ? closeDialog() : setOpenDialog("user")}>
-                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4"/> Add User</Button></DialogTrigger>
+                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4" /> Add User</Button></DialogTrigger>
                 <DialogContent className="max-w-2xl">
                   <DialogHeader><DialogTitle>Add New User</DialogTitle></DialogHeader>
                   <div className="grid grid-cols-2 gap-4 py-4">
@@ -196,7 +196,7 @@ export default function MasterDataPage() {
             <div className="flex justify-between items-center mb-6 border-b pb-2">
               <h2 className="text-lg font-semibold text-gray-800">Mold Master</h2>
               <Dialog open={openDialog === "mold"} onOpenChange={(open) => !open ? closeDialog() : setOpenDialog("mold")}>
-                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4"/> Add Mold</Button></DialogTrigger>
+                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4" /> Add Mold</Button></DialogTrigger>
                 <DialogContent>
                   <DialogHeader><DialogTitle>Add New Mold</DialogTitle></DialogHeader>
                   <div className="space-y-4 py-4">
@@ -219,7 +219,7 @@ export default function MasterDataPage() {
             <div className="flex justify-between items-center mb-6 border-b pb-2">
               <h2 className="text-lg font-semibold text-gray-800">Operation Master</h2>
               <Dialog open={openDialog === "operation"} onOpenChange={(open) => !open ? closeDialog() : setOpenDialog("operation")}>
-                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4"/> Add Operation</Button></DialogTrigger>
+                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4" /> Add Operation</Button></DialogTrigger>
                 <DialogContent>
                   <DialogHeader><DialogTitle>Add New Operation</DialogTitle></DialogHeader>
                   <div className="space-y-4 py-4">
@@ -241,7 +241,7 @@ export default function MasterDataPage() {
             <div className="flex justify-between items-center mb-6 border-b pb-2">
               <h2 className="text-lg font-semibold text-gray-800">Operation Content Master</h2>
               <Dialog open={openDialog === "opContent"} onOpenChange={(open) => !open ? closeDialog() : setOpenDialog("opContent")}>
-                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4"/> Add Content</Button></DialogTrigger>
+                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4" /> Add Content</Button></DialogTrigger>
                 <DialogContent>
                   <DialogHeader><DialogTitle>Add Operation Content</DialogTitle></DialogHeader>
                   <div className="space-y-4 py-4">
@@ -270,7 +270,7 @@ export default function MasterDataPage() {
             <div className="flex justify-between items-center mb-6 border-b pb-2">
               <h2 className="text-lg font-semibold text-gray-800">Machine Type Master</h2>
               <Dialog open={openDialog === "machineType"} onOpenChange={(open) => !open ? closeDialog() : setOpenDialog("machineType")}>
-                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4"/> Add Machine Type</Button></DialogTrigger>
+                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4" /> Add Machine Type</Button></DialogTrigger>
                 <DialogContent>
                   <DialogHeader><DialogTitle>Add Machine Type</DialogTitle></DialogHeader>
                   <div className="space-y-4 py-4">
@@ -292,7 +292,7 @@ export default function MasterDataPage() {
             <div className="flex justify-between items-center mb-6 border-b pb-2">
               <h2 className="text-lg font-semibold text-gray-800">Machine Master</h2>
               <Dialog open={openDialog === "machine"} onOpenChange={(open) => !open ? closeDialog() : setOpenDialog("machine")}>
-                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4"/> Add Machine</Button></DialogTrigger>
+                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4" /> Add Machine</Button></DialogTrigger>
                 <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
                   <DialogHeader><DialogTitle>Add Machine</DialogTitle></DialogHeader>
                   <div className="grid grid-cols-2 gap-4 py-4">
@@ -346,7 +346,7 @@ export default function MasterDataPage() {
             <div className="flex justify-between items-center mb-6 border-b pb-2">
               <h2 className="text-lg font-semibold text-gray-800">Error Master</h2>
               <Dialog open={openDialog === "errorMaster"} onOpenChange={(open) => !open ? closeDialog() : setOpenDialog("errorMaster")}>
-                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4"/> Add Error Code</Button></DialogTrigger>
+                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4" /> Add Error Code</Button></DialogTrigger>
                 <DialogContent>
                   <DialogHeader><DialogTitle>Add New Error</DialogTitle></DialogHeader>
                   <div className="space-y-4 py-4">
@@ -370,7 +370,7 @@ export default function MasterDataPage() {
             <div className="flex justify-between items-center mb-6 border-b pb-2">
               <h2 className="text-lg font-semibold text-gray-800">Maintenance Checks Master</h2>
               <Dialog open={openDialog === "maintenance"} onOpenChange={(open) => !open ? closeDialog() : setOpenDialog("maintenance")}>
-                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4"/> Add Check</Button></DialogTrigger>
+                <DialogTrigger><Button className="bg-[#1e3a8a]"><Plus className="mr-2 h-4 w-4" /> Add Check</Button></DialogTrigger>
                 <DialogContent>
                   <DialogHeader><DialogTitle>Add New Check</DialogTitle></DialogHeader>
                   <div className="space-y-4 py-4">
